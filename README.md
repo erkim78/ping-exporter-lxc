@@ -4,13 +4,13 @@ Create a Debian 13 LXC for [ping_exporter](https://github.com/czerwonk/ping_expo
 
 ## Install
 
-From a checkout of this repository on the Proxmox host, run this as root and follow the Community Scripts prompts.
+Run this as root on the Proxmox host and follow the Community Scripts prompts.
 
 ```bash
-bash ct/ping-exporter.sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/erkim78/ping-exporter-lxc/main/ct/ping-exporter.sh)"
 ```
 
-The host and container need Internet access for the Community Scripts engine, Debian packages, and the upstream GitHub release. The framework uses the checkout's GitHub remote and branch for future updates. For the built-in updater, publish the scripts on a branch the container can fetch from raw GitHub without authentication. The container runs the upstream release binary without a Go toolchain or Docker.
+The host and container need Internet access for the Community Scripts engine, Debian packages, and the upstream GitHub release. The built-in updater fetches scripts from this repository. The container runs the upstream release binary without a Go toolchain or Docker.
 
 ## Configure and scrape
 
